@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "xqpa_secret",
+  "version": "${version}",
+  "name": "xqpa secret",
+  "description": "Client-side freecam. Press F6 to toggle.",
+  "environment": "client",
+  "entrypoints": { "client": ["xqpa.secret.Freecam"] },
+  "mixins": ["xqpa_secret.mixins.json"],
+  "depends": { "fabricloader": ">=0.19.3", "minecraft": "~26.2", "java": ">=25", "fabric-api": "*" }
+}

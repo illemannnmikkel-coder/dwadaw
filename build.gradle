@@ -2,7 +2,6 @@ plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 
-
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
@@ -10,8 +9,9 @@ dependencies {
 }
 
 processResources {
-	inputs.property "version", project.version
-	filesMatching("fabric.mod.json") { expand "version": project.version }
+	def modVersion = project.version
+	inputs.property "version", modVersion
+	filesMatching("fabric.mod.json") { expand "version": modVersion }
 }
 
 tasks.withType(JavaCompile).configureEach { it.options.release = 25 }
